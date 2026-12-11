@@ -139,7 +139,8 @@ instead.
 
 Releases use **calendar versioning** `YYYY.M.N`, e.g. `2026.12.0`: year, month and a
 counter within the month. **Actions → Release → Run workflow** cuts the next version
-from `main` (publishing a release in the GitHub UI works too); the tests run against the
+from `main` as a draft, which is published (and from then on immutable) once all images and
+assets are attached; the tests run against the
 tag, then the multi-arch image is pushed to GHCR as `<version>`, `<year>.<month>` and
 `latest`, with SBOM and build provenance (see [release.yml](.github/workflows/release.yml)).
 Releases before December 2026 used `vYY.MM.DD.N`. Changes are listed in the [changelog](CHANGELOG.md) and the GitHub release notes.
