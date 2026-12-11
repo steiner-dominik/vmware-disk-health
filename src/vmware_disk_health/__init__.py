@@ -1,3 +1,6 @@
 """SMART and SSD health monitoring for VMware ESXi hosts."""
 
-__version__ = "26.11.06.1"
+import os
+
+# Set by the image build from the release tag (CalVer YYYY.M.N); "dev" from source.
+__version__ = os.environ.get("APP_VERSION", "dev")

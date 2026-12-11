@@ -142,7 +142,7 @@ class Monitor:
             return None
         try:
             return asyncssh.import_public_key(pinned).get_fingerprint()
-        except (asyncssh.KeyImportError, ValueError):
+        except asyncssh.KeyImportError, ValueError:
             return None
 
 

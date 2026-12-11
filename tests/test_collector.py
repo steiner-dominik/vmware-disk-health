@@ -9,50 +9,50 @@ from vmware_disk_health.evaluate import evaluate
 from vmware_disk_health.model import DiskInfo, DiskKind, DiskResult, Reading, Severity
 from vmware_disk_health.transport import CommandResult, FixtureTransport
 
-EXOS = "t10.ATA_____ST20000NM007D2D3DJ103________________________________ZVTBWXYS"
-SAMSUNG = "t10.ATA_____Samsung_SSD_750_EVO_120GB_______________S3F2NWBHB56997P_____"
-OPTANE = "t10.NVMe____EO000750KWTXC___________________________00014935E3E4D25C"
-SN850X = "t10.NVMe____WD_BLACK_SN850X_4000GB__________________4695514E8B441B00"
+EXOS = "t10.ATA_____ST20000NM007D2D3DJ103________________________________ZA000001"
+SAMSUNG = "t10.ATA_____Samsung_SSD_750_EVO_120GB_______________S3F2NWBH0000001_____"
+OPTANE = "t10.NVMe____EO000750KWTXC___________________________0000000000000003"
+SN850X = "t10.NVMe____WD_BLACK_SN850X_4000GB__________________0000000000000001"
 SMARTCTL = "/opt/smartmontools/smartctl"
 UNSUPPORTED_FORMATTER = CommandResult("Unable to find requested formatter: json\n", exit_status=1)
 
 
-def sa_esxi_01(*, json: bool, smartctl: bool) -> dict:
-    """Recorded responses of sa-esxi-01; commands without a capture fail."""
+def host_a(*, json: bool, smartctl: bool) -> dict:
+    """Recorded responses of host-a; commands without a capture fail."""
     f = fixture_text
     responses = {
-        "vmware -vl": f("sa-esxi-01/vmware_-vl.txt"),
-        "esxcli storage core device list": f("sa-esxi-01/esxcli_storage_core_device_list.txt"),
-        "esxcli storage core device capacity list": f("sa-esxi-01/esxcli_storage_core_device_capacity_list.txt"),
-        "esxcli storage core path list": f("sa-esxi-01/esxcli_storage_core_path_list.txt"),
-        "esxcli nvme device get -A vmhba4": f("sa-esxi-01/esxcli_nvme_device_get_-A_vmhba4.txt"),
-        "esxcli nvme device log smart get -A vmhba4": f("sa-esxi-01/esxcli_nvme_device_log_smart_get_-A_vmhba4.txt"),
-        f"esxcli storage core device smart get -d {EXOS}": f("sa-esxi-01/esxcli_storage_core_device_smart_get_exos.txt"),
-        f"esxcli storage core device smart get -d {SAMSUNG}": f("sa-esxi-01/esxcli_storage_core_device_smart_get_samsung.txt"),
-        f"esxcli storage core device smart get -d {OPTANE}": f("sa-esxi-01/esxcli_storage_core_device_smart_get_optane.txt"),
+        "vmware -vl": f("host-a/vmware_-vl.txt"),
+        "esxcli storage core device list": f("host-a/esxcli_storage_core_device_list.txt"),
+        "esxcli storage core device capacity list": f("host-a/esxcli_storage_core_device_capacity_list.txt"),
+        "esxcli storage core path list": f("host-a/esxcli_storage_core_path_list.txt"),
+        "esxcli nvme device get -A vmhba4": f("host-a/esxcli_nvme_device_get_-A_vmhba4.txt"),
+        "esxcli nvme device log smart get -A vmhba4": f("host-a/esxcli_nvme_device_log_smart_get_-A_vmhba4.txt"),
+        f"esxcli storage core device smart get -d {EXOS}": f("host-a/esxcli_storage_core_device_smart_get_exos.txt"),
+        f"esxcli storage core device smart get -d {SAMSUNG}": f("host-a/esxcli_storage_core_device_smart_get_samsung.txt"),
+        f"esxcli storage core device smart get -d {OPTANE}": f("host-a/esxcli_storage_core_device_smart_get_optane.txt"),
         f"{ESXCLI_JSON} system version get": UNSUPPORTED_FORMATTER,
     }
     if json:
-        responses[f"{ESXCLI_JSON} system version get"] = f("sa-esxi-01/esxcli_json_system_version_get.json")
-        responses[f"{ESXCLI_JSON} storage core device list"] = f("sa-esxi-01/esxcli_json_storage_core_device_list.json")
+        responses[f"{ESXCLI_JSON} system version get"] = f("host-a/esxcli_json_system_version_get.json")
+        responses[f"{ESXCLI_JSON} storage core device list"] = f("host-a/esxcli_json_storage_core_device_list.json")
         responses[f"{ESXCLI_JSON} storage core device capacity list"] = f(
-            "sa-esxi-01/esxcli_json_storage_core_device_capacity_list.json"
+            "host-a/esxcli_json_storage_core_device_capacity_list.json"
         )
         responses[f"{ESXCLI_JSON} nvme device log smart get -A vmhba4"] = f(
-            "sa-esxi-01/esxcli_json_nvme_device_log_smart_get_-A_vmhba4.json"
+            "host-a/esxcli_json_nvme_device_log_smart_get_-A_vmhba4.json"
         )
     if smartctl:
         responses[f"test -x {SMARTCTL}"] = ""
-        responses[f"{SMARTCTL} -j -x -n standby -d sat,auto /dev/disks/{EXOS}"] = f("sa-esxi-01/smartctl_seagate_exos_x20.json")
+        responses[f"{SMARTCTL} -j -x -n standby -d sat,auto /dev/disks/{EXOS}"] = f("host-a/smartctl_seagate_exos_x20.json")
         # Exit status 4 (some SMART command failed) still carries usable data.
         responses[f"{SMARTCTL} -j -x -n standby -d sat,auto /dev/disks/{SAMSUNG}"] = CommandResult(
-            f("sa-esxi-01/smartctl_samsung_750_evo.json"), exit_status=4
+            f("host-a/smartctl_samsung_750_evo.json"), exit_status=4
         )
     return responses
 
 
 def collect(responses: dict, host: HostConfig | None = None, baseline=lambda key: (None, None)):
-    host = host or HostConfig(name="sa-esxi-01", address="10.0.0.1")
+    host = host or HostConfig(name="host-a", address="10.0.0.1")
     transport = FixtureTransport(responses)
 
     async def connect(_host):
@@ -63,7 +63,7 @@ def collect(responses: dict, host: HostConfig | None = None, baseline=lambda key
 
 
 def test_without_smartctl_everything_comes_from_esxcli():
-    result, disks, transport = collect(sa_esxi_01(json=False, smartctl=False))
+    result, disks, transport = collect(host_a(json=False, smartctl=False))
     assert result.ok and result.smartctl_path is None and not result.esxcli_json
     assert result.esxi_version == "VMware ESXi 8.0.3 build-25205845"
     assert len(disks) == 7
@@ -81,7 +81,7 @@ def test_without_smartctl_everything_comes_from_esxcli():
 
     optane = disks[OPTANE]
     assert optane.info.nvme_adapter == "vmhba4"
-    assert optane.info.serial == "PHKE018000T8750BGN"
+    assert optane.info.serial == "PHKE00000000000001"
     assert optane.sources == ["esxcli-nvme", "esxcli-smart"]
     assert optane.reading.written_bytes == 0x52C46FC1 * 512_000
     assert optane.reading.temperature_limit_c == pytest.approx(69.9, abs=0.1)
@@ -96,20 +96,20 @@ def test_device_list_raw_is_kept_for_the_details_pane():
     """The bulk `storage core device list` call is already made once per host
     to discover disks; its per-device record is kept (with original labels)
     instead of a second per-disk esxcli round trip."""
-    _, disks, _ = collect(sa_esxi_01(json=False, smartctl=False))
+    _, disks, _ = collect(host_a(json=False, smartctl=False))
     raw = disks[EXOS].raw["esxcli_device"]
     assert raw["model"] == "ST20000NM007D-3D"
     assert raw["_labels"]["model"] == "Model"
     assert raw["_labels"]["isbootdevice"] == "Is Boot Device"
 
-    _, disks_json, _ = collect(sa_esxi_01(json=True, smartctl=False))
+    _, disks_json, _ = collect(host_a(json=True, smartctl=False))
     raw_json = disks_json[EXOS].raw["esxcli_device"]
     assert raw_json["model"] == "ST20000NM007D-3D"
     assert raw_json["_labels"]["model"] == "Model"
 
 
 def test_json_formatter_is_used_when_available_with_text_fallback():
-    result, disks, transport = collect(sa_esxi_01(json=True, smartctl=False))
+    result, disks, transport = collect(host_a(json=True, smartctl=False))
     assert result.esxcli_json
     assert result.esxi_version == "VMware ESXi 8.0.3 Update 3 build-25205845"
     assert f"{ESXCLI_JSON} nvme device log smart get -A vmhba4" in transport.commands
@@ -122,7 +122,7 @@ def test_json_formatter_is_used_when_available_with_text_fallback():
 
 
 def test_smartctl_data_takes_priority_when_installed():
-    result, disks, transport = collect(sa_esxi_01(json=False, smartctl=True))
+    result, disks, transport = collect(host_a(json=False, smartctl=True))
     assert result.smartctl_path == SMARTCTL
     exos = disks[EXOS]
     assert exos.sources == ["smartctl", "esxcli-smart"]
@@ -136,13 +136,13 @@ def test_smartctl_data_takes_priority_when_installed():
 
 
 def test_exclude_patterns():
-    host = HostConfig(name="sa-esxi-01", address="10.0.0.1", exclude="*Samsung*, t10.NVMe*")
-    result, _, _ = collect(sa_esxi_01(json=False, smartctl=False), host)
+    host = HostConfig(name="host-a", address="10.0.0.1", exclude="*Samsung*, t10.NVMe*")
+    result, _, _ = collect(host_a(json=False, smartctl=False), host)
     assert {d.info.kind for d in result.disks} == {DiskKind.HDD}
 
 
 def test_missing_device_list_fails_the_host():
-    responses = sa_esxi_01(json=False, smartctl=False)
+    responses = host_a(json=False, smartctl=False)
     del responses["esxcli storage core device list"]
     result, _, _ = collect(responses)
     assert not result.ok and "device list" in result.error
@@ -192,6 +192,6 @@ def test_evaluate_temperature_respects_drive_limit():
 
 def test_disk_override_thresholds():
     settings = Settings(disk_overrides=[{"match": "S3F2*", "life_remaining_warn_pct": 80}])
-    info = DiskInfo(device_id="x", serial="S3F2NWBHB56997P", kind=DiskKind.SSD)
+    info = DiskInfo(device_id="x", serial="S3F2NWBH0000001", kind=DiskKind.SSD)
     disk = DiskResult(host="h", info=info, reading=Reading(life_used_pct=23), sources=["test"])
     assert evaluate(disk, settings.thresholds_for(info)).status is Severity.WARNING

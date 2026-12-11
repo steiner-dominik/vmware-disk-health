@@ -9,3 +9,9 @@ dist/
 # local runtime state: SSH key, pinned host keys, history database
 data/
 config.yaml
+
+.env
+.env.*
+!.env.example
+secrets/
+.claude/

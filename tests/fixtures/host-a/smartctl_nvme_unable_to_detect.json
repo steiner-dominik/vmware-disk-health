@@ -16,20 +16,18 @@
       "smartctl",
       "-j",
       "-x",
-      "-d",
-      "sat,auto",
-      "/dev/disks/t10.ATA_____CT4000MX500SSD1_________________________2323E6DF2809________"
+      "/dev/disks/t10.NVMe____WD_BLACK_SN850X_4000GB__________________0000000000000001"
     ],
     "messages": [
       {
-        "string": "Smartctl open device: /dev/disks/t10.ATA_____CT4000MX500SSD1_________________________2323E6DF2809________ [SCSI/SAT] failed: No such device",
+        "string": "/dev/disks/t10.NVMe____WD_BLACK_SN850X_4000GB__________________0000000000000001: Unable to detect device type",
         "severity": "error"
       }
     ],
-    "exit_status": 2
+    "exit_status": 1
   },
   "local_time": {
-    "time_t": 1789501683,
-    "asctime": "Tue Sep 15 19:48:03 2026 UTC"
+    "time_t": 1789501725,
+    "asctime": "Tue Sep 15 19:48:45 2026 UTC"
   }
 }

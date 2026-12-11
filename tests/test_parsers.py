@@ -8,8 +8,8 @@ from vmware_disk_health.parsers import esxcli
 from vmware_disk_health.parsers.esxcli import Shape
 from vmware_disk_health.parsers.smartctl import SmartctlError, parse_smartctl
 
-SA = "sa-esxi-01/"
-SC = "sc-esxi-01/"
+SA = "host-a/"
+SC = "host-b/"
 VCF = "esx11-vcf/"
 
 
@@ -26,22 +26,22 @@ def test_device_list_keeps_local_physical_disks_only():
     assert len(disks) == 7
     assert "mpx.vmhba32:C0:T0:L0" not in [d.device_id for d in disks]  # PiKVM virtual CD-ROM
     kinds = {d.device_id: d.kind for d in disks}
-    assert kinds["t10.ATA_____ST20000NM007D2D3DJ103________________________________ZVTBWXYS"] is DiskKind.HDD
-    assert kinds["t10.ATA_____Samsung_SSD_750_EVO_120GB_______________S3F2NWBHB56997P_____"] is DiskKind.SSD
-    assert kinds["t10.NVMe____EO000750KWTXC___________________________00014935E3E4D25C"] is DiskKind.NVME
+    assert kinds["t10.ATA_____ST20000NM007D2D3DJ103________________________________ZA000001"] is DiskKind.HDD
+    assert kinds["t10.ATA_____Samsung_SSD_750_EVO_120GB_______________S3F2NWBH0000001_____"] is DiskKind.SSD
+    assert kinds["t10.NVMe____EO000750KWTXC___________________________0000000000000003"] is DiskKind.NVME
 
 
 def test_device_list_decodes_identity_from_t10_id():
     disks = {d.device_id: d for d in device_list()}
-    exos = disks["t10.ATA_____ST20000NM007D2D3DJ103________________________________ZVTBWXYS"]
-    assert exos.serial == "ZVTBWXYS"
+    exos = disks["t10.ATA_____ST20000NM007D2D3DJ103________________________________ZA000001"]
+    assert exos.serial == "ZA000001"
     assert exos.model == "ST20000NM007D-3DJ103"  # esxcli truncates it to ST20000NM007D-3D
-    samsung = disks["t10.ATA_____Samsung_SSD_750_EVO_120GB_______________S3F2NWBHB56997P_____"]
-    assert samsung.serial == "S3F2NWBHB56997P"
+    samsung = disks["t10.ATA_____Samsung_SSD_750_EVO_120GB_______________S3F2NWBH0000001_____"]
+    assert samsung.serial == "S3F2NWBH0000001"
     assert samsung.model == "Samsung SSD 750 EVO 120GB"
     assert samsung.is_boot is True
     assert samsung.size_bytes == 114473 * 1024 * 1024
-    nvme = disks["t10.NVMe____WD_BLACK_SN850X_4000GB__________________243E584E8B441B00"]
+    nvme = disks["t10.NVMe____WD_BLACK_SN850X_4000GB__________________0000000000000002"]
     assert nvme.model == "WD_BLACK SN850X 4000GB"
     assert nvme.serial == ""  # NVMe t10 ids carry an EUI-64, not the serial
     assert nvme.protocol == "nvme"
@@ -50,8 +50,8 @@ def test_device_list_decodes_identity_from_t10_id():
 @pytest.mark.parametrize(
     ("device_id", "serial"),
     [
-        ("t10.ATA_____CT4000MX500SSD1_________________________2323E6DF2809________", "2323E6DF2809"),
-        ("t10.ATA_____ST20000NM007D2D3DJ103________________________________ZVTC3WC6", "ZVTC3WC6"),
+        ("t10.ATA_____CT4000MX500SSD1_________________________000000000004________", "000000000004"),
+        ("t10.ATA_____ST20000NM007D2D3DJ103________________________________ZA000002", "ZA000002"),
     ],
 )
 def test_t10_serial(device_id, serial):
@@ -66,9 +66,9 @@ def test_version():
 
 def test_path_list_maps_nvme_devices_to_adapters():
     mapping = esxcli.parse_path_list(text(SA + "esxcli_storage_core_path_list.txt", Shape.BLOCKS))
-    assert mapping["t10.NVMe____EO000750KWTXC___________________________00014935E3E4D25C"] == "vmhba4"
-    assert mapping["t10.NVMe____WD_BLACK_SN850X_4000GB__________________4695514E8B441B00"] == "vmhba0"
-    assert mapping["t10.NVMe____WD_BLACK_SN850X_4000GB__________________243E584E8B441B00"] == "vmhba1"
+    assert mapping["t10.NVMe____EO000750KWTXC___________________________0000000000000003"] == "vmhba4"
+    assert mapping["t10.NVMe____WD_BLACK_SN850X_4000GB__________________0000000000000001"] == "vmhba0"
+    assert mapping["t10.NVMe____WD_BLACK_SN850X_4000GB__________________0000000000000002"] == "vmhba1"
 
 
 def test_nvme_adapter_table():
@@ -79,7 +79,7 @@ def test_nvme_adapter_table():
 def test_nvme_device_get_serial_and_kelvin_threshold():
     record = text(SA + "esxcli_nvme_device_get_-A_vmhba4.txt", Shape.RECORD)
     serial, limit = esxcli.parse_nvme_device_get(record)
-    assert serial == "PHKE018000T8750BGN"
+    assert serial == "PHKE00000000000001"
     assert limit == pytest.approx(69.9, abs=0.1)  # 343 K; critical threshold is 0 = not set
 
 
@@ -196,8 +196,8 @@ def test_capacity_list_json_equals_text():
         esxcli.decode_json(fixture_text(SA + "esxcli_json_storage_core_device_capacity_list.json"), Shape.TABLE)
     )
     assert from_json == from_text
-    assert from_text["t10.ATA_____ST20000NM007D2D3DJ103________________________________ZVTBWXYS"] == (512, "512e")
-    assert from_text["t10.ATA_____Samsung_SSD_750_EVO_120GB_______________S3F2NWBHB56997P_____"] == (512, "512n")
+    assert from_text["t10.ATA_____ST20000NM007D2D3DJ103________________________________ZA000001"] == (512, "512e")
+    assert from_text["t10.ATA_____Samsung_SSD_750_EVO_120GB_______________S3F2NWBH0000001_____"] == (512, "512n")
 
 
 def test_device_list_naa_id_has_no_serial():
@@ -205,7 +205,7 @@ def test_device_list_naa_id_has_no_serial():
     t10.ATA_____<model><serial> one, so there is no serial to decode."""
     rows = esxcli.decode_json(fixture_text(VCF + "esxcli_json_storage_core_device_list_solidigm.json"), Shape.BLOCKS)
     (disk,) = esxcli.parse_device_list(rows)
-    assert disk.device_id == "naa.55cd2e414d7a89c7"
+    assert disk.device_id == "naa.55cd2e4100000002"
     assert disk.model == "SSDSC2BB016T7R"
     assert disk.serial == ""
     assert disk.kind is DiskKind.SSD
@@ -216,7 +216,7 @@ def test_device_list_naa_id_has_no_serial():
 def test_device_list_keep_labels_json_equals_text():
     """The raw device record shown in the details pane keeps original label
     casing (Model, Is Boot Device, ...) instead of the normalized lookup keys."""
-    exos_id = "t10.ATA_____ST20000NM007D2D3DJ103________________________________ZVTBWXYS"
+    exos_id = "t10.ATA_____ST20000NM007D2D3DJ103________________________________ZA000001"
     from_text = esxcli.decode_text(fixture_text(SA + "esxcli_storage_core_device_list.txt"), Shape.BLOCKS, keep_labels=True)
     from_json = esxcli.decode_json(fixture_text(SA + "esxcli_json_storage_core_device_list.json"), Shape.BLOCKS, keep_labels=True)
     exos_text = next(r for r in from_text if r.get("device") == exos_id or r.get("_name") == exos_id)
@@ -246,7 +246,7 @@ def test_native_smart_json_equals_text():
 
 
 def test_nvme_data_units_match_manual_tbw_calculation():
-    # sa-esxi-01: awk '{printf "%.2f TBW", ($4 * 512 * 1000) / 10^12}' printed 710.97 TBW / 646.62 TiBW.
+    # host-a: awk '{printf "%.2f TBW", ($4 * 512 * 1000) / 10^12}' printed 710.97 TBW / 646.62 TiBW.
     reading = esxcli.parse_nvme_smart_log(text(SA + "esxcli_nvme_device_log_smart_get_-A_vmhba4.txt", Shape.RECORD))
     assert f"{reading.written_bytes / 10**12:.2f}" == "710.97"
     assert f"{reading.written_bytes / 1024**4:.2f}" == "646.62"
@@ -264,7 +264,7 @@ def test_smartctl_seagate_hdd():
     assert reading.crc_errors == 0
     assert reading.life_used_pct is None  # spinning disk
     assert reading.available_spare_pct is None
-    assert raw["serial_number"] == "ZVTBWXYS"
+    assert raw["serial_number"] == "ZA000001"
     command_timeout = next(a for a in raw["attributes"] if a["id"] == 188)
     assert command_timeout["raw"] == "0 0 0"
 

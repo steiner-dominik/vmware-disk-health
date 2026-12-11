@@ -3,7 +3,7 @@ from urllib.parse import quote
 
 import pytest
 from fastapi.testclient import TestClient
-from test_collector import EXOS, OPTANE, SAMSUNG, sa_esxi_01
+from test_collector import EXOS, OPTANE, SAMSUNG, host_a
 
 from vmware_disk_health.api import create_app
 from vmware_disk_health.config import HostConfig, Settings
@@ -16,11 +16,11 @@ from vmware_disk_health.transport import FixtureTransport, KeyStore
 
 @pytest.fixture
 def client(tmp_path):
-    host = HostConfig(name="sa-esxi-01", address="10.0.0.1")
+    host = HostConfig(name="host-a", address="10.0.0.1")
     settings = Settings(hosts=[host], data_dir=tmp_path)
 
     async def connect(_host):
-        return FixtureTransport(sa_esxi_01(json=True, smartctl=False))
+        return FixtureTransport(host_a(json=True, smartctl=False))
 
     monitor = Monitor(settings, Storage(tmp_path / "history.db"), KeyStore(tmp_path), connect)
     asyncio.run(monitor.poll())
@@ -41,7 +41,7 @@ def test_state_lists_hosts_and_disks(client):
 
 def test_disk_detail_and_history(client):
     detail = client.get(f"/api/disks/{quote(OPTANE, safe='')}").json()
-    assert detail["disk"]["info"]["serial"] == "PHKE018000T8750BGN"
+    assert detail["disk"]["info"]["serial"] == "PHKE00000000000001"
     assert detail["temperature_crit_c"] == pytest.approx(69.9, abs=0.1)
     # Written rate from the lifetime average until a week of history exists.
     assert detail["insights"]["written_basis"] == "lifetime"
@@ -57,9 +57,9 @@ def test_disk_detail_and_history(client):
 
 def test_metrics(client):
     text = client.get("/metrics").text
-    assert 'vmware_disk_health_host_up{host="sa-esxi-01"} 1' in text
+    assert 'vmware_disk_health_host_up{host="host-a"} 1' in text
     assert "# TYPE vmware_disk_health_disk_written_bytes_total counter" in text
-    assert f'vmware_disk_health_disk_temperature_celsius{{host="sa-esxi-01",device="{SAMSUNG}"' in text
+    assert f'vmware_disk_health_disk_temperature_celsius{{host="host-a",device="{SAMSUNG}"' in text
 
 
 def test_setup_and_security(client):
@@ -67,7 +67,7 @@ def test_setup_and_security(client):
     assert setup["public_key"].startswith("ssh-ed25519 ")
     assert setup["authorize_command"].endswith(">> /etc/ssh/keys-root/authorized_keys")
     # Resetting a pinned host key over an unauthenticated standalone UI is refused.
-    assert client.post("/api/hosts/sa-esxi-01/forget-host-key").status_code == 403
+    assert client.post("/api/hosts/host-a/forget-host-key").status_code == 403
     assert client.post("/api/hosts/unknown/test").status_code == 404
 
 
@@ -108,11 +108,13 @@ def test_insights_projection_from_history():
     assert [round(p["bytes"] / 10**12) for p in series] == [29, 1]
 
 
-def test_version_is_consistent():
-    import re
-    from pathlib import Path
+def test_version_comes_from_the_image(monkeypatch):
+    import importlib
+    import os
 
-    from vmware_disk_health import __version__
+    import vmware_disk_health
 
-    pyproject = (Path(__file__).parents[1] / "pyproject.toml").read_text()
-    assert re.search(r'^version = "(.+)"', pyproject, re.M).group(1) == __version__
+    monkeypatch.setenv("APP_VERSION", "2026.12.0")
+    assert importlib.reload(vmware_disk_health).__version__ == "2026.12.0"
+    monkeypatch.delenv("APP_VERSION")
+    assert importlib.reload(vmware_disk_health).__version__ == os.environ.get("APP_VERSION", "dev")

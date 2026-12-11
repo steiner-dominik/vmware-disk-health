@@ -1,7 +1,7 @@
 Controller Identify Info:
    PCIVID: 0x8086
    PCISSVID: 0x1590
-   Serial Number: PHKE018000T8750BGN
+   Serial Number: PHKE00000000000001
    Model Number: EO000750KWTXC
    Firmware Revision: 4ICSHPK4
    Recommended Arbitration Burst: 0
