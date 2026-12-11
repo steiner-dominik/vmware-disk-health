@@ -48,4 +48,4 @@ jobs:
       id-token: write
       attestations: write
     with:
-      version: ${ needs.version.outputs.version }
+      version: ${{ needs.version.outputs.version }}
