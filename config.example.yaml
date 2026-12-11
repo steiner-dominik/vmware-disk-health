@@ -2,8 +2,8 @@
 # The Home Assistant app uses the same structure through its options page.
 
 hosts:
-  - name: sa-esxi-01
-    address: sa-esxi-01.lan
+  - name: esxi-01
+    address: esxi-01.example.lan
     username: root
     # Leave empty to use the app's SSH key (see `vmware-disk-health pubkey`).
     password: ""
@@ -11,8 +11,8 @@ hosts:
     smartctl_path: auto
     # Glob patterns on device id, serial or model.
     exclude: []
-  - name: sc-esxi-01
-    address: sc-esxi-01.lan
+  - name: esxi-02
+    address: esxi-02.example.lan
 
 poll_interval_minutes: 60
 retention_raw_days: 90
@@ -61,7 +61,7 @@ alerts:
   # smtp_to: me@example.com
 
 disk_overrides: []
-#  - match: "S3F2NWBHB56997P"   # serial, device id or model, globs allowed
+#  - match: "S3F2NWBH0000001"   # serial, device id or model, globs allowed
 #    name: "Boot SSD"
 #    life_remaining_warn_pct: 30
 #  - match: "*PiKVM*"

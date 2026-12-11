@@ -1,51 +1,51 @@
-name: Publish image
+name: Release
 
-# The Home Assistant app pulls ghcr.io/<repo>:<version>, and the app repository
-# refuses a version bump before that tag exists, so publish here first.
+# Actions → Release → Run workflow cuts the next CalVer release (YYYY.M.N) from
+# main; publishing a release in the GitHub UI works too. With a version given,
+# an existing tag is rebuilt. The tests run against the tag before anything is published.
 on:
-  push:
-    tags: ["v*"]
+  release:
+    types: [published]
   workflow_dispatch:
+    inputs:
+      version:
+        description: "Existing tag to rebuild (empty = cut the next release from main)"
+        required: false
 
 permissions:
   contents: read
-  packages: write
 
 jobs:
-  publish:
+  version:
+    uses: steiner-dominik/.github/.github/workflows/calver.yml@21f277d784a46911e89c6a29bc48afd5b136fe33 # 2026.12.2
+    permissions:
+      contents: write
+    with:
+      version: ${{ inputs.version }}
+
+  test:
+    needs: version
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-
-      # Never publish an image the test suite rejects.
-      - uses: astral-sh/setup-uv@v10.4.0
-      - run: uv sync --locked && uv run ruff check . && uv run pytest -q
-
-      - name: Version from the tag must match pyproject
-        run: |
-          set -eu
-          tag="${GITHUB_REF_NAME#v}"
-          echo "VERSION=$tag" >> "$GITHUB_ENV"
-          project=$(sed -n 's/^version = "\(.*\)"/\1/p' pyproject.toml | head -1)
-          module=$(sed -n 's/^__version__ = "\(.*\)"/\1/p' src/vmware_disk_health/__init__.py)
-          echo "tag=$tag pyproject=$project module=$module"
-          test "$tag" = "$project" && test "$tag" = "$module"
-
-      - uses: docker/setup-qemu-action@v4
-      - uses: docker/setup-buildx-action@v4
-      - uses: docker/login-action@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
+          ref: ${{ needs.version.outputs.version }}
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      # --locked fails if uv.lock is out of sync with pyproject.toml.
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest -q
+      - name: Check the web assets parse
+        run: for file in src/vmware_disk_health/web/*.js; do node --check "$file"; done
 
-      - uses: docker/build-push-action@v7
-        with:
-          context: .
-          platforms: linux/amd64,linux/arm64
-          push: true
-          tags: |
-            ghcr.io/${{ github.repository }}:${{ env.VERSION }}
-            ghcr.io/${{ github.repository }}:latest
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+  publish:
+    needs: [version, test]
+    uses: steiner-dominik/.github/.github/workflows/docker-release.yml@21f277d784a46911e89c6a29bc48afd5b136fe33 # 2026.12.2
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+      attestations: write
+    with:
+      version: ${ needs.version.outputs.version }

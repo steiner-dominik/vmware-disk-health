@@ -2,7 +2,7 @@ import asyncio
 import json
 
 from conftest import fixture_text
-from test_collector import EXOS, OPTANE, SAMSUNG, collect, sa_esxi_01
+from test_collector import EXOS, OPTANE, SAMSUNG, collect, host_a
 
 from vmware_disk_health import mqtt
 from vmware_disk_health.config import MqttConfig, Settings
@@ -27,7 +27,7 @@ class FakeClient:
 
 
 def collected():
-    result, disks, _ = collect(sa_esxi_01(json=False, smartctl=False))
+    result, disks, _ = collect(host_a(json=False, smartctl=False))
     return result, disks
 
 
@@ -40,13 +40,13 @@ def test_discovery_only_covers_values_the_drive_reports():
     assert "life_used_pct" not in topics and "crc_errors" not in topics
 
     samsung = {topic: payload for topic, payload in mqtt.disk_messages(disks[SAMSUNG], config)}
-    life = samsung["homeassistant/sensor/vdh_s3f2nwbhb56997p/life_remaining_pct/config"]
+    life = samsung["homeassistant/sensor/vdh_s3f2nwbh0000001/life_remaining_pct/config"]
     assert life["unit_of_measurement"] == "%" and life["state_class"] == "measurement"
     assert life["availability_topic"] == "vmware-disk-health/status"
-    assert life["device"]["serial_number"] == "S3F2NWBHB56997P"
+    assert life["device"]["serial_number"] == "S3F2NWBH0000001"
     # Several identical models per host: the serial keeps the devices apart.
-    assert life["device"]["name"] == "Samsung SSD 750 EVO 120GB S3F2NWBHB56997P"
-    assert life["device"]["via_device"] == "vmware_disk_health_host_sa_esxi_01"
+    assert life["device"]["name"] == "Samsung SSD 750 EVO 120GB S3F2NWBH0000001"
+    assert life["device"]["via_device"] == "vmware_disk_health_host_host_a"
     assert life["has_entity_name"] is True and life["name"] == "Life remaining"
 
 
@@ -78,7 +78,7 @@ def test_state_payload():
     state = mqtt.disk_state(disks[SAMSUNG])
     assert state["status"] == "ok" and state["problem"] == "OFF"
     assert (state["temperature_c"], state["life_remaining_pct"], state["life_used_pct"]) == (37, 77, 23)
-    assert state["serial"] == "S3F2NWBHB56997P" and state["findings"] == []
+    assert state["serial"] == "S3F2NWBH0000001" and state["findings"] == []
 
     warning = disks[SAMSUNG].model_copy(deep=True)
     warning.status = Severity.WARNING
@@ -92,8 +92,8 @@ def test_publisher_announces_once_and_publishes_states():
     publisher.client = FakeClient()
     asyncio.run(publisher.publish(host))
     first = len(publisher.client.published)
-    assert "vmware-disk-health/host/sa_esxi_01/state" in publisher.client.topics()
-    host_state = publisher.client.payload("vmware-disk-health/host/sa_esxi_01/state")
+    assert "vmware-disk-health/host/host_a/state" in publisher.client.topics()
+    host_state = publisher.client.payload("vmware-disk-health/host/host_a/state")
     assert host_state["reachable"] == "ON" and host_state["disks"] == 7
     assert publisher.client.payload("vmware-disk-health/disk/" + mqtt.slug(SAMSUNG) + "/state")["status"] == "ok"
     assert all(retain for _, _, retain in publisher.client.published)
@@ -117,7 +117,7 @@ def test_disk_override_renames_the_device():
     publisher.client = FakeClient()
     host, _ = collected()
     asyncio.run(publisher.publish(host))
-    config = next(json.loads(p) for t, p, _ in publisher.client.published if t.endswith("vdh_s3f2nwbhb56997p/status/config"))
+    config = next(json.loads(p) for t, p, _ in publisher.client.published if t.endswith("vdh_s3f2nwbh0000001/status/config"))
     assert config["device"]["name"] == "Boot SSD"
 
 
@@ -144,7 +144,7 @@ def test_supervisor_broker(monkeypatch):
 
 
 def test_fixtures_are_intact():
-    assert "Data Units Written" in fixture_text("sa-esxi-01/esxcli_nvme_device_log_smart_get_-A_vmhba4.txt")
+    assert "Data Units Written" in fixture_text("host-a/esxcli_nvme_device_log_smart_get_-A_vmhba4.txt")
 
 
 def test_entities_of_the_old_naming_scheme_are_withdrawn():
@@ -154,7 +154,7 @@ def test_entities_of_the_old_naming_scheme_are_withdrawn():
     asyncio.run(publisher.publish(host))
     legacy = f"homeassistant/sensor/vdh_{mqtt.slug(SAMSUNG)}/temperature_c/config"
     assert (legacy, "", True) in publisher.client.published  # empty payload removes the entity
-    assert any(t == "homeassistant/sensor/vdh_s3f2nwbhb56997p/temperature_c/config" for t in publisher.client.topics())
+    assert any(t == "homeassistant/sensor/vdh_s3f2nwbh0000001/temperature_c/config" for t in publisher.client.topics())
 
     publisher.client.published.clear()
     asyncio.run(publisher.publish(host))
@@ -164,11 +164,11 @@ def test_entities_of_the_old_naming_scheme_are_withdrawn():
 def test_disks_sharing_a_serial_keep_separate_entities():
     host, disks = collected()
     twin = disks[SAMSUNG].model_copy(deep=True)
-    twin.info.device_id = "t10.ATA_____Other_disk______________________________S3F2NWBHB56997P_____"
+    twin.info.device_id = "t10.ATA_____Other_disk______________________________S3F2NWBH0000001_____"
     host.disks = [disks[SAMSUNG], twin]
     publisher = mqtt.MqttPublisher(Settings(), MqttConfig())
     publisher.client = FakeClient()
     asyncio.run(publisher.publish(host))
     uniques = {t.split("/")[2] for t in publisher.client.topics() if t.startswith("homeassistant/")}
-    assert "vdh_s3f2nwbhb56997p" in uniques
+    assert "vdh_s3f2nwbh0000001" in uniques
     assert any(u.startswith("vdh_t10_ata_other_disk") for u in uniques)

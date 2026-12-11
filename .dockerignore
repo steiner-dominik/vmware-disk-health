@@ -10,3 +10,8 @@ config.yaml
 .ruff_cache
 .pytest_cache
 __pycache__
+
+.env
+.env.*
+secrets
+.claude

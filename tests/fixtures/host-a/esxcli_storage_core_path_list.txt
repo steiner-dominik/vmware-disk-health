@@ -1,10 +1,10 @@
-pcie.d00-pcie.0:0-t10.NVMe____EO000750KWTXC___________________________00014935E3E4D25C
-   UID: pcie.d00-pcie.0:0-t10.NVMe____EO000750KWTXC___________________________00014935E3E4D25C
+pcie.d00-pcie.0:0-t10.NVMe____EO000750KWTXC___________________________0000000000000003
+   UID: pcie.d00-pcie.0:0-t10.NVMe____EO000750KWTXC___________________________0000000000000003
    Runtime Name: vmhba4:C0:T0:L0
-   Device: t10.NVMe____EO000750KWTXC___________________________00014935E3E4D25C
-   Device Display Name: Local NVMe Disk (t10.NVMe____EO000750KWTXC___________________________00014935E3E4D25C)
+   Device: t10.NVMe____EO000750KWTXC___________________________0000000000000003
+   Device Display Name: Local NVMe Disk (t10.NVMe____EO000750KWTXC___________________________0000000000000003)
    Adapter: vmhba4
-   Controller: nqn.2014-08.org.nvmexpress_8086_EO000750KWTXC___________________________PHKE018000T8750BGN
+   Controller: nqn.2014-08.org.nvmexpress_8086_EO000750KWTXC___________________________PHKE00000000000001
    Channel: 0
    Target: 0
    LUN: 0
@@ -36,11 +36,11 @@ usb.vmhba32-usb.0:0-mpx.vmhba32:C0:T0:L0
    Target Transport Details: Unavailable or path is unclaimed
    Maximum IO Size: 32768
 
-sata.vmhba2-sata.0:2-t10.ATA_____ST20000NM007D2D3DJ103________________________________ZVTBWXYS
-   UID: sata.vmhba2-sata.0:2-t10.ATA_____ST20000NM007D2D3DJ103________________________________ZVTBWXYS
+sata.vmhba2-sata.0:2-t10.ATA_____ST20000NM007D2D3DJ103________________________________ZA000001
+   UID: sata.vmhba2-sata.0:2-t10.ATA_____ST20000NM007D2D3DJ103________________________________ZA000001
    Runtime Name: vmhba2:C0:T2:L0
-   Device: t10.ATA_____ST20000NM007D2D3DJ103________________________________ZVTBWXYS
-   Device Display Name: Local ATA Disk (t10.ATA_____ST20000NM007D2D3DJ103________________________________ZVTBWXYS)
+   Device: t10.ATA_____ST20000NM007D2D3DJ103________________________________ZA000001
+   Device Display Name: Local ATA Disk (t10.ATA_____ST20000NM007D2D3DJ103________________________________ZA000001)
    Adapter: vmhba2
    Controller: Not Applicable
    Channel: 0
@@ -55,11 +55,11 @@ sata.vmhba2-sata.0:2-t10.ATA_____ST20000NM007D2D3DJ103__________________________
    Target Transport Details: Unavailable or path is unclaimed
    Maximum IO Size: 33554432
 
-pcie.100-pcie.0:0-t10.NVMe____WD_BLACK_SN850X_4000GB__________________4695514E8B441B00
-   UID: pcie.100-pcie.0:0-t10.NVMe____WD_BLACK_SN850X_4000GB__________________4695514E8B441B00
+pcie.100-pcie.0:0-t10.NVMe____WD_BLACK_SN850X_4000GB__________________0000000000000001
+   UID: pcie.100-pcie.0:0-t10.NVMe____WD_BLACK_SN850X_4000GB__________________0000000000000001
    Runtime Name: vmhba0:C0:T0:L0
-   Device: t10.NVMe____WD_BLACK_SN850X_4000GB__________________4695514E8B441B00
-   Device Display Name: Local NVMe Disk (t10.NVMe____WD_BLACK_SN850X_4000GB__________________4695514E8B441B00)
+   Device: t10.NVMe____WD_BLACK_SN850X_4000GB__________________0000000000000001
+   Device Display Name: Local NVMe Disk (t10.NVMe____WD_BLACK_SN850X_4000GB__________________0000000000000001)
    Adapter: vmhba0
    Controller: nqn.2018-01.com.wdc:nguid:E8238FA6BF53-0001-001B448B4E519546
    Channel: 0
@@ -74,11 +74,11 @@ pcie.100-pcie.0:0-t10.NVMe____WD_BLACK_SN850X_4000GB__________________4695514E8B
    Target Transport Details: Unavailable or path is unclaimed
    Maximum IO Size: 524288
 
-sata.vmhba3-sata.0:0-t10.ATA_____Samsung_SSD_750_EVO_120GB_______________S3F2NWBHB56997P_____
-   UID: sata.vmhba3-sata.0:0-t10.ATA_____Samsung_SSD_750_EVO_120GB_______________S3F2NWBHB56997P_____
+sata.vmhba3-sata.0:0-t10.ATA_____Samsung_SSD_750_EVO_120GB_______________S3F2NWBH0000001_____
+   UID: sata.vmhba3-sata.0:0-t10.ATA_____Samsung_SSD_750_EVO_120GB_______________S3F2NWBH0000001_____
    Runtime Name: vmhba3:C0:T0:L0
-   Device: t10.ATA_____Samsung_SSD_750_EVO_120GB_______________S3F2NWBHB56997P_____
-   Device Display Name: Local ATA Disk (t10.ATA_____Samsung_SSD_750_EVO_120GB_______________S3F2NWBHB56997P_____)
+   Device: t10.ATA_____Samsung_SSD_750_EVO_120GB_______________S3F2NWBH0000001_____
+   Device Display Name: Local ATA Disk (t10.ATA_____Samsung_SSD_750_EVO_120GB_______________S3F2NWBH0000001_____)
    Adapter: vmhba3
    Controller: Not Applicable
    Channel: 0
@@ -93,11 +93,11 @@ sata.vmhba3-sata.0:0-t10.ATA_____Samsung_SSD_750_EVO_120GB_______________S3F2NWB
    Target Transport Details: Unavailable or path is unclaimed
    Maximum IO Size: 33554432
 
-sata.vmhba2-sata.0:1-t10.ATA_____ST20000NM007D2D3DJ103________________________________ZVTBXN1D
-   UID: sata.vmhba2-sata.0:1-t10.ATA_____ST20000NM007D2D3DJ103________________________________ZVTBXN1D
+sata.vmhba2-sata.0:1-t10.ATA_____ST20000NM007D2D3DJ103________________________________ZA000003
+   UID: sata.vmhba2-sata.0:1-t10.ATA_____ST20000NM007D2D3DJ103________________________________ZA000003
    Runtime Name: vmhba2:C0:T1:L0
-   Device: t10.ATA_____ST20000NM007D2D3DJ103________________________________ZVTBXN1D
-   Device Display Name: Local ATA Disk (t10.ATA_____ST20000NM007D2D3DJ103________________________________ZVTBXN1D)
+   Device: t10.ATA_____ST20000NM007D2D3DJ103________________________________ZA000003
+   Device Display Name: Local ATA Disk (t10.ATA_____ST20000NM007D2D3DJ103________________________________ZA000003)
    Adapter: vmhba2
    Controller: Not Applicable
    Channel: 0
@@ -112,11 +112,11 @@ sata.vmhba2-sata.0:1-t10.ATA_____ST20000NM007D2D3DJ103__________________________
    Target Transport Details: Unavailable or path is unclaimed
    Maximum IO Size: 33554432
 
-sata.vmhba2-sata.0:0-t10.ATA_____ST20000NM007D2D3DJ103________________________________ZVTC3WC6
-   UID: sata.vmhba2-sata.0:0-t10.ATA_____ST20000NM007D2D3DJ103________________________________ZVTC3WC6
+sata.vmhba2-sata.0:0-t10.ATA_____ST20000NM007D2D3DJ103________________________________ZA000002
+   UID: sata.vmhba2-sata.0:0-t10.ATA_____ST20000NM007D2D3DJ103________________________________ZA000002
    Runtime Name: vmhba2:C0:T0:L0
-   Device: t10.ATA_____ST20000NM007D2D3DJ103________________________________ZVTC3WC6
-   Device Display Name: Local ATA Disk (t10.ATA_____ST20000NM007D2D3DJ103________________________________ZVTC3WC6)
+   Device: t10.ATA_____ST20000NM007D2D3DJ103________________________________ZA000002
+   Device Display Name: Local ATA Disk (t10.ATA_____ST20000NM007D2D3DJ103________________________________ZA000002)
    Adapter: vmhba2
    Controller: Not Applicable
    Channel: 0
@@ -131,11 +131,11 @@ sata.vmhba2-sata.0:0-t10.ATA_____ST20000NM007D2D3DJ103__________________________
    Target Transport Details: Unavailable or path is unclaimed
    Maximum IO Size: 33554432
 
-pcie.400-pcie.0:0-t10.NVMe____WD_BLACK_SN850X_4000GB__________________243E584E8B441B00
-   UID: pcie.400-pcie.0:0-t10.NVMe____WD_BLACK_SN850X_4000GB__________________243E584E8B441B00
+pcie.400-pcie.0:0-t10.NVMe____WD_BLACK_SN850X_4000GB__________________0000000000000002
+   UID: pcie.400-pcie.0:0-t10.NVMe____WD_BLACK_SN850X_4000GB__________________0000000000000002
    Runtime Name: vmhba1:C0:T0:L0
-   Device: t10.NVMe____WD_BLACK_SN850X_4000GB__________________243E584E8B441B00
-   Device Display Name: Local NVMe Disk (t10.NVMe____WD_BLACK_SN850X_4000GB__________________243E584E8B441B00)
+   Device: t10.NVMe____WD_BLACK_SN850X_4000GB__________________0000000000000002
+   Device Display Name: Local NVMe Disk (t10.NVMe____WD_BLACK_SN850X_4000GB__________________0000000000000002)
    Adapter: vmhba1
    Controller: nqn.2018-01.com.wdc:nguid:E8238FA6BF53-0001-001B448B4E583E24
    Channel: 0

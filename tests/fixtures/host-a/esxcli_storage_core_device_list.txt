@@ -1,10 +1,10 @@
-t10.ATA_____ST20000NM007D2D3DJ103________________________________ZVTBXN1D
-   Display Name: Local ATA Disk (t10.ATA_____ST20000NM007D2D3DJ103________________________________ZVTBXN1D)
+t10.ATA_____ST20000NM007D2D3DJ103________________________________ZA000003
+   Display Name: Local ATA Disk (t10.ATA_____ST20000NM007D2D3DJ103________________________________ZA000003)
    Has Settable Display Name: true
    Size: 19074048
    Device Type: Direct-Access
    Multipath Plugin: HPP
-   Devfs Path: /vmfs/devices/disks/t10.ATA_____ST20000NM007D2D3DJ103________________________________ZVTBXN1D
+   Devfs Path: /vmfs/devices/disks/t10.ATA_____ST20000NM007D2D3DJ103________________________________ZA000003
    Vendor: ATA
    Model: ST20000NM007D-3D
    Revision: SN03
@@ -23,7 +23,7 @@ t10.ATA_____ST20000NM007D2D3DJ103________________________________ZVTBXN1D
    Thin Provisioning Status: unknown
    Attached Filters:
    VAAI Status: unsupported
-   Other UIDs: vml.01000000002020202020202020202020205a565442584e3144535432303030
+   Other UIDs: vml.01000000002020202020202020202020205a41303030303033535432303030
    Is Shared Clusterwide: false
    Is SAS: false
    Is USB: false
@@ -86,13 +86,13 @@ mpx.vmhba32:C0:T0:L0
    DIX Guard Type: NO GUARD SUPPORT
    Emulated DIX/DIF Enabled: false
 
-t10.ATA_____Samsung_SSD_750_EVO_120GB_______________S3F2NWBHB56997P_____
-   Display Name: Local ATA Disk (t10.ATA_____Samsung_SSD_750_EVO_120GB_______________S3F2NWBHB56997P_____)
+t10.ATA_____Samsung_SSD_750_EVO_120GB_______________S3F2NWBH0000001_____
+   Display Name: Local ATA Disk (t10.ATA_____Samsung_SSD_750_EVO_120GB_______________S3F2NWBH0000001_____)
    Has Settable Display Name: true
    Size: 114473
    Device Type: Direct-Access
    Multipath Plugin: HPP
-   Devfs Path: /vmfs/devices/disks/t10.ATA_____Samsung_SSD_750_EVO_120GB_______________S3F2NWBHB56997P_____
+   Devfs Path: /vmfs/devices/disks/t10.ATA_____Samsung_SSD_750_EVO_120GB_______________S3F2NWBH0000001_____
    Vendor: ATA
    Model: Samsung SSD 750
    Revision: 1B6Q
@@ -111,7 +111,7 @@ t10.ATA_____Samsung_SSD_750_EVO_120GB_______________S3F2NWBHB56997P_____
    Thin Provisioning Status: yes
    Attached Filters:
    VAAI Status: unsupported
-   Other UIDs: vml.0100000000533346324e57424842353639393750202020202053616d73756e
+   Other UIDs: vml.0100000000533346324e57424830303030303031202020202053616d73756e
    Is Shared Clusterwide: false
    Is SAS: false
    Is USB: false
@@ -130,13 +130,13 @@ t10.ATA_____Samsung_SSD_750_EVO_120GB_______________S3F2NWBHB56997P_____
    DIX Guard Type: NO GUARD SUPPORT
    Emulated DIX/DIF Enabled: false
 
-t10.NVMe____WD_BLACK_SN850X_4000GB__________________243E584E8B441B00
-   Display Name: Local NVMe Disk (t10.NVMe____WD_BLACK_SN850X_4000GB__________________243E584E8B441B00)
+t10.NVMe____WD_BLACK_SN850X_4000GB__________________0000000000000002
+   Display Name: Local NVMe Disk (t10.NVMe____WD_BLACK_SN850X_4000GB__________________0000000000000002)
    Has Settable Display Name: true
    Size: 3815447
    Device Type: Direct-Access
    Multipath Plugin: HPP
-   Devfs Path: /vmfs/devices/disks/t10.NVMe____WD_BLACK_SN850X_4000GB__________________243E584E8B441B00
+   Devfs Path: /vmfs/devices/disks/t10.NVMe____WD_BLACK_SN850X_4000GB__________________0000000000000002
    Vendor: NVMe
    Model: WD_BLACK SN850X 4000GB
    Revision: 624361WD
@@ -174,13 +174,13 @@ t10.NVMe____WD_BLACK_SN850X_4000GB__________________243E584E8B441B00
    DIX Guard Type: NO GUARD SUPPORT
    Emulated DIX/DIF Enabled: false
 
-t10.NVMe____WD_BLACK_SN850X_4000GB__________________4695514E8B441B00
-   Display Name: Local NVMe Disk (t10.NVMe____WD_BLACK_SN850X_4000GB__________________4695514E8B441B00)
+t10.NVMe____WD_BLACK_SN850X_4000GB__________________0000000000000001
+   Display Name: Local NVMe Disk (t10.NVMe____WD_BLACK_SN850X_4000GB__________________0000000000000001)
    Has Settable Display Name: true
    Size: 3815447
    Device Type: Direct-Access
    Multipath Plugin: HPP
-   Devfs Path: /vmfs/devices/disks/t10.NVMe____WD_BLACK_SN850X_4000GB__________________4695514E8B441B00
+   Devfs Path: /vmfs/devices/disks/t10.NVMe____WD_BLACK_SN850X_4000GB__________________0000000000000001
    Vendor: NVMe
    Model: WD_BLACK SN850X 4000GB
    Revision: 624361WD
@@ -218,13 +218,13 @@ t10.NVMe____WD_BLACK_SN850X_4000GB__________________4695514E8B441B00
    DIX Guard Type: NO GUARD SUPPORT
    Emulated DIX/DIF Enabled: false
 
-t10.ATA_____ST20000NM007D2D3DJ103________________________________ZVTBWXYS
-   Display Name: Local ATA Disk (t10.ATA_____ST20000NM007D2D3DJ103________________________________ZVTBWXYS)
+t10.ATA_____ST20000NM007D2D3DJ103________________________________ZA000001
+   Display Name: Local ATA Disk (t10.ATA_____ST20000NM007D2D3DJ103________________________________ZA000001)
    Has Settable Display Name: true
    Size: 19074048
    Device Type: Direct-Access
    Multipath Plugin: HPP
-   Devfs Path: /vmfs/devices/disks/t10.ATA_____ST20000NM007D2D3DJ103________________________________ZVTBWXYS
+   Devfs Path: /vmfs/devices/disks/t10.ATA_____ST20000NM007D2D3DJ103________________________________ZA000001
    Vendor: ATA
    Model: ST20000NM007D-3D
    Revision: SN03
@@ -243,7 +243,7 @@ t10.ATA_____ST20000NM007D2D3DJ103________________________________ZVTBWXYS
    Thin Provisioning Status: unknown
    Attached Filters:
    VAAI Status: unsupported
-   Other UIDs: vml.01000000002020202020202020202020205a56544257585953535432303030
+   Other UIDs: vml.01000000002020202020202020202020205a41303030303031535432303030
    Is Shared Clusterwide: false
    Is SAS: false
    Is USB: false
@@ -262,13 +262,13 @@ t10.ATA_____ST20000NM007D2D3DJ103________________________________ZVTBWXYS
    DIX Guard Type: NO GUARD SUPPORT
    Emulated DIX/DIF Enabled: false
 
-t10.ATA_____ST20000NM007D2D3DJ103________________________________ZVTC3WC6
-   Display Name: Local ATA Disk (t10.ATA_____ST20000NM007D2D3DJ103________________________________ZVTC3WC6)
+t10.ATA_____ST20000NM007D2D3DJ103________________________________ZA000002
+   Display Name: Local ATA Disk (t10.ATA_____ST20000NM007D2D3DJ103________________________________ZA000002)
    Has Settable Display Name: true
    Size: 19074048
    Device Type: Direct-Access
    Multipath Plugin: HPP
-   Devfs Path: /vmfs/devices/disks/t10.ATA_____ST20000NM007D2D3DJ103________________________________ZVTC3WC6
+   Devfs Path: /vmfs/devices/disks/t10.ATA_____ST20000NM007D2D3DJ103________________________________ZA000002
    Vendor: ATA
    Model: ST20000NM007D-3D
    Revision: SN03
@@ -287,7 +287,7 @@ t10.ATA_____ST20000NM007D2D3DJ103________________________________ZVTC3WC6
    Thin Provisioning Status: unknown
    Attached Filters:
    VAAI Status: unsupported
-   Other UIDs: vml.01000000002020202020202020202020205a56544333574336535432303030
+   Other UIDs: vml.01000000002020202020202020202020205a41303030303032535432303030
    Is Shared Clusterwide: false
    Is SAS: false
    Is USB: false
@@ -306,13 +306,13 @@ t10.ATA_____ST20000NM007D2D3DJ103________________________________ZVTC3WC6
    DIX Guard Type: NO GUARD SUPPORT
    Emulated DIX/DIF Enabled: false
 
-t10.NVMe____EO000750KWTXC___________________________00014935E3E4D25C
-   Display Name: Local NVMe Disk (t10.NVMe____EO000750KWTXC___________________________00014935E3E4D25C)
+t10.NVMe____EO000750KWTXC___________________________0000000000000003
+   Display Name: Local NVMe Disk (t10.NVMe____EO000750KWTXC___________________________0000000000000003)
    Has Settable Display Name: true
    Size: 715404
    Device Type: Direct-Access
    Multipath Plugin: HPP
-   Devfs Path: /vmfs/devices/disks/t10.NVMe____EO000750KWTXC___________________________00014935E3E4D25C
+   Devfs Path: /vmfs/devices/disks/t10.NVMe____EO000750KWTXC___________________________0000000000000003
    Vendor: NVMe
    Model: EO000750KWTXC
    Revision: 4ICSHPK4

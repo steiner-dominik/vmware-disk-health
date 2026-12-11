@@ -2,7 +2,7 @@
 
 import asyncio
 
-from test_collector import sa_esxi_01
+from test_collector import host_a
 
 from vmware_disk_health.config import HostConfig, MqttConfig, Settings
 from vmware_disk_health.mqtt import MqttPublisher
@@ -80,7 +80,7 @@ def test_publisher_talks_to_a_broker(tmp_path):
         settings = Settings(mqtt=config, data_dir=tmp_path)
 
         async def connect(_host):
-            return FixtureTransport(sa_esxi_01(json=False, smartctl=False))
+            return FixtureTransport(host_a(json=False, smartctl=False))
 
         settings.hosts = [HostConfig(name="esx", address="10.0.0.1")]
         monitor = Monitor(settings, Storage(tmp_path / "h.db"), KeyStore(tmp_path), connect)

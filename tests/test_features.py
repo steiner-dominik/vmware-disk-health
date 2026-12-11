@@ -22,8 +22,8 @@ from vmware_disk_health.transport import CommandResult, FixtureTransport
 VCF = "esx11-vcf/"
 DAY = 86400
 TB = 10**12
-CACHE = "naa.55cd2e414dcf3635"
-CAPACITY = "naa.55cd2e414d7a89c7"
+CACHE = "naa.55cd2e4100000001"
+CAPACITY = "naa.55cd2e4100000002"
 
 # ------------------------------------------------------------------ endurance
 
