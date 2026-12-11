@@ -1,7 +1,7 @@
 # Multi-arch image for the standalone deployment and the Home Assistant app.
 # uv only exports the lockfile and builds the wheel; it never ends up in the final
 # image. A named stage (not an inline --mount image) so Dependabot bumps it.
-FROM ghcr.io/astral-sh/uv:0.13.13 AS uv
+FROM ghcr.io/astral-sh/uv:0.13.14 AS uv
 
 FROM python:3.15-slim AS build
 WORKDIR /src
