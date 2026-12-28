@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   version:
-    uses: steiner-dominik/.github/.github/workflows/calver.yml@a2918e26b78732026d1a5cec54011832eb8c541a # 2026.12.3
+    uses: steiner-dominik/.github/.github/workflows/calver.yml@9b822632714abb272d1ada5b018823f1701cff0a # 2026.12.4
     permissions:
       contents: write
     with:
@@ -40,7 +40,7 @@ jobs:
 
   publish:
     needs: [version, test]
-    uses: steiner-dominik/.github/.github/workflows/docker-release.yml@a2918e26b78732026d1a5cec54011832eb8c541a # 2026.12.3
+    uses: steiner-dominik/.github/.github/workflows/docker-release.yml@9b822632714abb272d1ada5b018823f1701cff0a # 2026.12.4
     permissions:
       contents: read
       packages: write
@@ -54,7 +54,7 @@ jobs:
   finalize:
     needs: [version, test, publish]
     if: needs.version.outputs.draft == 'true'
-    uses: steiner-dominik/.github/.github/workflows/finalize-release.yml@a2918e26b78732026d1a5cec54011832eb8c541a # 2026.12.3
+    uses: steiner-dominik/.github/.github/workflows/finalize-release.yml@9b822632714abb272d1ada5b018823f1701cff0a # 2026.12.4
     permissions:
       contents: write
     with:
