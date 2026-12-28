@@ -40,7 +40,7 @@ jobs:
           push: false
 
   secrets:
-    uses: steiner-dominik/.github/.github/workflows/secrets.yml@a2918e26b78732026d1a5cec54011832eb8c541a # 2026.12.3
+    uses: steiner-dominik/.github/.github/workflows/secrets.yml@9b822632714abb272d1ada5b018823f1701cff0a # 2026.12.4
     permissions:
       contents: read
       pull-requests: read
@@ -50,7 +50,7 @@ jobs:
   dependabot:
     needs: [test, build, secrets]
     if: github.event_name == 'pull_request'
-    uses: steiner-dominik/.github/.github/workflows/dependabot-auto-merge.yml@a2918e26b78732026d1a5cec54011832eb8c541a # 2026.12.3
+    uses: steiner-dominik/.github/.github/workflows/dependabot-auto-merge.yml@9b822632714abb272d1ada5b018823f1701cff0a # 2026.12.4
     permissions:
       contents: write
       pull-requests: write
